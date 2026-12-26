@@ -378,20 +378,30 @@ namespace
 			std::wstring Ver = Utf8ToWide(M.Version.empty() ? "?" : M.Version);
 			ListView_SetItemText(g_hModules, (int)i, 1, &Ver[0]);
 
-			// 适配版本列：每个来源只显示其最新的一档（列表顺序即优先级，同来源取最后一条）
+			// 适配版本列：同一来源的多个版本合并为范围（如 ddnet@20.1~20.3）；单个版本原样显示
 			std::string SupS;
 			{
-				std::map<std::string, std::string> Latest;
+				std::map<std::string, std::vector<std::string>> Vers;
 				for(const auto &S : M.SupportedVersions)
 				{
 					const size_t At = S.find('@');
 					if(At == std::string::npos)
-						Latest[S] = S;      // 只写了版本或来源 id，原样保留
+						Vers[S].push_back(std::string());      // 只写了来源 id，原样保留
 					else
-						Latest[S.substr(0, At)] = S.substr(At + 1);
+						Vers[S.substr(0, At)].push_back(S.substr(At + 1));
 				}
-				for(const auto &KV : Latest)
-					SupS += (SupS.empty() ? "" : "、") + KV.first + "@" + KV.second;
+				for(const auto &KV : Vers)
+				{
+					const auto &V = KV.second;
+					std::string One = KV.first;
+					if(!V.empty() && !V.front().empty())
+					{
+						One += "@" + V.front();
+						if(V.size() > 1 && V.front() != V.back())
+							One += "~" + V.back();
+					}
+					SupS += (SupS.empty() ? "" : "、") + One;
+				}
 			}
 			if(SupS.empty())
 				SupS = "未声明";
