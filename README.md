@@ -100,3 +100,13 @@ Install layout is fixed next to the exe: `mods\` (modules), `src\` (source + bui
 - Only the `source-patch` module type is implemented; `file-drop` is not.
 - Cancelling kills the whole process tree; leftovers are detected and re-cloned on the next run.
 - Building requires MSVC + CMake + Rust on this machine; `cmake` is auto-detected when not on PATH.
+
+## 许可 / License
+
+本仓库中自行编写的安装器源码以 [MIT 许可](LICENSE) 发布，欢迎在遵守该许可的前提下二创、修改与再分发（保留版权与许可声明即可）。
+
+[ddnet-background-module](https://github.com/agtwer/ddnet-background-module) 是本项目的模块子项目，也是模块（`.dmod`）开发示例。
+
+本项目**不是 DDNet 官方项目**，与 DDNet 官方及其贡献者没有隶属、合作或背书关系。安装器本身不包含 DDNet 源码；它会在运行时拉取 DDNet 源码、打上模块补丁并编译，编译产生的客户端属于 **DDNet 的修改衍生作品，不是原创软件**，须遵守 DDNet 自身的许可（zlib 风格：不得声称原创、修改版须明确标注、保留其许可声明）。安装器还会按需下载 GPL 构建的 FFmpeg，分发包含该 FFmpeg 的客户端成品时请遵守其许可。
+
+第三方许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
