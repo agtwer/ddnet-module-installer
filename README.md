@@ -70,6 +70,16 @@ ddnet-module-installer/
 └─ build.bat                  一键构建
 ```
 
+## 许可
+
+本仓库中自行编写的安装器源码以 [MIT 许可](LICENSE) 发布，欢迎在遵守该许可的前提下二创、修改与再分发（保留版权与许可声明即可）。
+
+[ddnet-background-module](https://github.com/agtwer/ddnet-background-module) 是本项目的模块子项目：它是一个模块，也可以作为模块（`.dmod`）开发示例。
+
+本项目**不是 DDNet 官方项目**，与 DDNet 官方及其贡献者没有隶属、合作或背书关系。安装器本身不包含 DDNet 源码；它会在运行时拉取 DDNet 源码、打上模块补丁并编译，编译产生的客户端属于 **DDNet 的修改衍生作品，不是原创软件**，须遵守 DDNet 自身的许可（zlib 风格：不得声称原创、修改版须明确标注、保留其许可声明）。安装器还会按需下载 GPL 构建的 FFmpeg，分发包含该 FFmpeg 的客户端成品时请遵守其许可。
+
+第三方许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
 ---
 
 # English
@@ -101,12 +111,13 @@ Install layout is fixed next to the exe: `mods\` (modules), `src\` (source + bui
 - Cancelling kills the whole process tree; leftovers are detected and re-cloned on the next run.
 - Building requires MSVC + CMake + Rust on this machine; `cmake` is auto-detected when not on PATH.
 
-## 许可 / License
+## License
 
-本仓库中自行编写的安装器源码以 [MIT 许可](LICENSE) 发布，欢迎在遵守该许可的前提下二创、修改与再分发（保留版权与许可声明即可）。
+The installer source code written for this project is released under the [MIT License](LICENSE). You are welcome to fork, modify and redistribute it under that license (keep the copyright and license notice).
 
-[ddnet-background-module](https://github.com/agtwer/ddnet-background-module) 是本项目的模块子项目，也是模块（`.dmod`）开发示例。
+[ddnet-background-module](https://github.com/agtwer/ddnet-background-module) is a subproject of this project: it is a module, and also serves as a module (`.dmod`) development example.
 
-本项目**不是 DDNet 官方项目**，与 DDNet 官方及其贡献者没有隶属、合作或背书关系。安装器本身不包含 DDNet 源码；它会在运行时拉取 DDNet 源码、打上模块补丁并编译，编译产生的客户端属于 **DDNet 的修改衍生作品，不是原创软件**，须遵守 DDNet 自身的许可（zlib 风格：不得声称原创、修改版须明确标注、保留其许可声明）。安装器还会按需下载 GPL 构建的 FFmpeg，分发包含该 FFmpeg 的客户端成品时请遵守其许可。
+This project is **not an official DDNet project** and is not affiliated with, endorsed by or connected to DDNet or its contributors. The installer itself does not contain DDNet source code. At runtime it fetches DDNet source code, applies module patches and compiles it; the resulting client is a **modified derivative work of DDNet and is not original software**, and must comply with DDNet's own license (zlib-style: do not claim it as original, clearly mark modified versions and keep its license notice). The installer also downloads GPL-built FFmpeg when required; if you distribute a finished client that includes that FFmpeg, comply with its license.
 
-第三方许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for third-party licenses.
+
